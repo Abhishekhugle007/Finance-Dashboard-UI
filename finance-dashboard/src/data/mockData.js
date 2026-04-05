@@ -1,0 +1,56 @@
+export const INIT_TRANSACTIONS = [
+  { id:  1, date:"2025-06-28", desc:"Monthly Salary",               amount: 85000, cat:"Salary",        type:"income"  },
+  { id:  2, date:"2025-06-25", desc:"Grocery – Big Basket",         amount:  3200, cat:"Food",          type:"expense" },
+  { id:  3, date:"2025-06-22", desc:"Netflix + Hotstar",            amount:  1100, cat:"Entertainment", type:"expense" },
+  { id:  4, date:"2025-06-20", desc:"Freelance – UI Design",        amount: 18000, cat:"Freelance",     type:"income"  },
+  { id:  5, date:"2025-06-18", desc:"Ola / Uber Rides",             amount:  2400, cat:"Transport",     type:"expense" },
+  { id:  6, date:"2025-06-15", desc:"Apollo Pharmacy",              amount:  1850, cat:"Healthcare",    type:"expense" },
+  { id:  7, date:"2025-06-14", desc:"Amazon Shopping",              amount:  6700, cat:"Shopping",      type:"expense" },
+  { id:  8, date:"2025-06-12", desc:"Electricity Bill",             amount:  2200, cat:"Utilities",     type:"expense" },
+  { id:  9, date:"2025-06-10", desc:"Home Loan EMI",                amount: 22000, cat:"EMI",           type:"expense" },
+  { id: 10, date:"2025-06-08", desc:"Barbeque Nation",              amount:  3800, cat:"Food",          type:"expense" },
+  { id: 11, date:"2025-06-05", desc:"Petrol",                       amount:  1500, cat:"Transport",     type:"expense" },
+  { id: 12, date:"2025-06-03", desc:"Gym Membership",               amount:  2500, cat:"Healthcare",    type:"expense" },
+  { id: 13, date:"2025-05-31", desc:"Monthly Salary",               amount: 85000, cat:"Salary",        type:"income"  },
+  { id: 14, date:"2025-05-28", desc:"Zomato Orders",                amount:  4200, cat:"Food",          type:"expense" },
+  { id: 15, date:"2025-05-25", desc:"Myntra – Clothing",            amount:  5600, cat:"Shopping",      type:"expense" },
+  { id: 16, date:"2025-05-22", desc:"Freelance – Content Writing",  amount:  8000, cat:"Freelance",     type:"income"  },
+  { id: 17, date:"2025-05-20", desc:"Movie Tickets – PVR",          amount:   900, cat:"Entertainment", type:"expense" },
+  { id: 18, date:"2025-05-18", desc:"Metro Card Recharge",          amount:   500, cat:"Transport",     type:"expense" },
+  { id: 19, date:"2025-05-15", desc:"Internet Bill – Airtel",       amount:  1099, cat:"Utilities",     type:"expense" },
+  { id: 20, date:"2025-05-10", desc:"Home Loan EMI",                amount: 22000, cat:"EMI",           type:"expense" },
+  { id: 21, date:"2025-05-08", desc:"Doctor Consultation",          amount:   800, cat:"Healthcare",    type:"expense" },
+  { id: 22, date:"2025-05-05", desc:"Swiggy – Groceries",           amount:  2900, cat:"Food",          type:"expense" },
+  { id: 23, date:"2025-04-30", desc:"Monthly Salary",               amount: 85000, cat:"Salary",        type:"income"  },
+  { id: 24, date:"2025-04-28", desc:"Performance Bonus",            amount: 12000, cat:"Salary",        type:"income"  },
+  { id: 25, date:"2025-04-25", desc:"Flipkart Big Sale",            amount:  8900, cat:"Shopping",      type:"expense" },
+  { id: 26, date:"2025-04-22", desc:"Jio Recharge",                 amount:   399, cat:"Utilities",     type:"expense" },
+  { id: 27, date:"2025-04-20", desc:"Home Loan EMI",                amount: 22000, cat:"EMI",           type:"expense" },
+  { id: 28, date:"2025-04-18", desc:"Goa Weekend Trip",             amount: 14500, cat:"Entertainment", type:"expense" },
+  { id: 29, date:"2025-04-15", desc:"Swiggy Food",                  amount:  3100, cat:"Food",          type:"expense" },
+  { id: 30, date:"2025-04-10", desc:"Cab – Airport",                amount:  1200, cat:"Transport",     type:"expense" },
+  { id: 31, date:"2025-03-31", desc:"Monthly Salary",               amount: 85000, cat:"Salary",        type:"income"  },
+  { id: 32, date:"2025-03-25", desc:"Annual Health Checkup",        amount:  3500, cat:"Healthcare",    type:"expense" },
+  { id: 33, date:"2025-03-20", desc:"Freelance – App Development",  amount: 25000, cat:"Freelance",     type:"income"  },
+  { id: 34, date:"2025-03-15", desc:"Home Loan EMI",                amount: 22000, cat:"EMI",           type:"expense" },
+  { id: 35, date:"2025-03-10", desc:"Udemy – Design Courses",       amount:  2200, cat:"Entertainment", type:"expense" },
+  { id: 36, date:"2025-02-28", desc:"Monthly Salary",               amount: 85000, cat:"Salary",        type:"income"  },
+  { id: 37, date:"2025-02-20", desc:"Home Loan EMI",                amount: 22000, cat:"EMI",           type:"expense" },
+  { id: 38, date:"2025-02-14", desc:"Valentine Dinner",             amount:  4500, cat:"Food",          type:"expense" },
+  { id: 39, date:"2025-01-31", desc:"Monthly Salary",               amount: 85000, cat:"Salary",        type:"income"  },
+  { id: 40, date:"2025-01-15", desc:"Home Loan EMI",                amount: 22000, cat:"EMI",           type:"expense" },
+];
+
+export const MONTHLY_DATA = [
+  { month: "Jan", income:  85000, expenses: 47200 },
+  { month: "Feb", income:  85000, expenses: 49800 },
+  { month: "Mar", income: 110000, expenses: 58500 },
+  { month: "Apr", income:  97000, expenses: 63400 },
+  { month: "May", income:  93000, expenses: 50999 },
+  { month: "Jun", income: 103000, expenses: 53250 },
+];
+
+export const BALANCE_TREND = MONTHLY_DATA.reduce((acc, m, i) => {
+  const prev = i === 0 ? 142000 : acc[i - 1].balance;
+  return [...acc, { month: m.month, balance: prev + (m.income - m.expenses) }];
+}, []);

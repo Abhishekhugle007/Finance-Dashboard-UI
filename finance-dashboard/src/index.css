@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: #07090F;
+  color: #DEE2EF;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1B2236; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #242D44; }
+
+select option { background: #101420; color: #DEE2EF; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.4) brightness(0.8); cursor: pointer; }
+input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+input::placeholder { color: #5E6880; }
+
+@keyframes slideUp    { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn     { from { opacity:0; transform:translateY(6px);  } to { opacity:1; transform:translateY(0); } }
+@keyframes slideInLeft{ from { opacity:0; transform:translateX(-16px);} to { opacity:1; transform:translateX(0); } }
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(16px); }
+}
+@keyframes slideOutLeft {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-16px); }
+}
+
+.view-enter    { animation: fadeIn      0.22s ease both; }
+.modal-enter   { animation: slideUp     0.20s ease both; }
+.sidebar-enter { animation: slideInLeft 0.20s ease both; }
+
+.app-shell { display: flex; min-height: 100vh; }
+
+.desktop-sidebar {
+  width: 230px; background: #0C0E18;
+  border-right: 1px solid #1B2236;
+  position: fixed; top: 0; bottom: 0; left: 0;
+  z-index: 100; display: flex; flex-direction: column; overflow-y: auto;
+}
+
+.main-area { flex: 1; margin-left: 230px; display: flex; flex-direction: column; min-height: 100vh; }
+.page-content { flex: 1; padding: 28px 26px 48px; max-width: 1100px; width: 100%; }
+.mobile-menu-btn { display: none !important; }
+
+@media (max-width: 900px)  { .chart-grid { grid-template-columns: 1fr !important; } }
+
+@media (max-width: 768px) {
+  .desktop-sidebar { display: none !important; }
+  .mobile-menu-btn { display: flex !important; }
+  .main-area { margin-left: 0 !important; }
+  .page-content { padding: 20px 14px 40px; }
+}
+
+@media (max-width: 520px) {
+  .filter-row { flex-direction: column; }
+  .filter-row > * { width: 100%; }
+}
+
+/* Add transitions for buttons and hover effects */
+button {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Add smooth transitions for role badge */
+.role-badge {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Add smooth transitions for dark mode */
+.app-shell {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

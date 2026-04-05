@@ -1,0 +1,128 @@
+/* Define reusable CSS variables for dark and light modes */
+:root {
+  --background-color-light: #ffffff;
+  --text-color-light: #000000;
+  --surface-color-light: #f9f9f9;
+  --border-color-light: #e0e0e0;
+
+  --background-color-dark: #121212;
+  --text-color-dark: #ffffff;
+  --surface-color-dark: #1e1e1e;
+  --border-color-dark: #333333;
+}
+
+/* Light Mode */
+.light-mode {
+  --background-color: var(--background-color-light);
+  --text-color: var(--text-color-light);
+  --surface-color: var(--surface-color-light);
+  --border-color: var(--border-color-light);
+}
+
+/* Dark Mode */
+.dark-mode {
+  --background-color: var(--background-color-dark);
+  --text-color: var(--text-color-dark);
+  --surface-color: var(--surface-color-dark);
+  --border-color: var(--border-color-dark);
+}
+
+/* Global styles for dark mode */
+html.dark-mode, body.dark-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+html.light-mode, body.light-mode {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Apply theme variables */
+.app-shell {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-area {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  flex: 1;
+  padding: 28px 26px 48px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.desktop-sidebar {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+}
+
+/* Responsive layout adjustments */
+
+/* Main area adjustments */
+.main-area {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 16px;
+}
+
+/* Sidebar adjustments */
+.desktop-sidebar {
+  flex-shrink: 0;
+  width: 240px;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border-right: 1px solid var(--border-color);
+}
+
+/* Responsive grid for transactions */
+.transactions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* Adjustments for smaller screens */
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .desktop-sidebar {
+    display: none;
+  }
+
+  .main-area {
+    padding: 12px;
+  }
+
+  .transactions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ensure dark mode applies to all components */
+button {
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--text-color);
+  color: var(--background-color);
+}
